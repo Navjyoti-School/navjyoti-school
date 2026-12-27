@@ -109,9 +109,21 @@ footer li{margin:6px 0}
 footer a{text-decoration:none}
 footer p{margin:0}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-bottom:70px}.streams{grid-template-columns:1fr}}
+.appbar{position:relative;z-index:30;background:#1f3a5f;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;font:400 .98rem Mukta,sans-serif}
+.appbar[hidden]{display:none}
+.appbar span{flex:1;min-width:200px}
+.appbar a,.appbar button{background:#ffc83d;color:#1c2a4a;border:0;border-radius:999px;padding:7px 14px;font:700 .95rem Mukta,sans-serif;text-decoration:none;cursor:pointer}
+.appbar button[hidden]{display:none}
+.appbar #appx{background:transparent;color:#fff;font-size:1.3rem;padding:0 6px;line-height:1}
 </style>
 </head>
 <body id="top">
+<div id="appbar" class="appbar" hidden>
+<span>Get the Navjyoti School app for parents and teachers.</span>
+<a href="app/Navjyoti.apk" download>Download APK</a>
+<button id="inst2" type="button" hidden>Install app</button>
+<button id="appx" type="button" aria-label="Close">×</button>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="bk" width="34" height="50" patternUnits="userSpaceOnUse"><rect width="8" height="50" fill="#ff8a65"/><rect x="10" width="6" height="50" fill="#ffd34d"/><rect x="18" width="10" height="50" fill="#7bd389"/><rect x="30" width="4" height="50" fill="#6fb6ff"/></pattern>
 <symbol id="s-campus" viewBox="0 0 400 260"><rect width="400" height="260" fill="#cfeaff"/><circle cx="330" cy="58" r="30" fill="#ffd34d"/><g fill="#fff"><ellipse cx="88" cy="58" rx="32" ry="13"/><ellipse cx="124" cy="48" rx="24" ry="12"/></g><rect y="196" width="400" height="64" fill="#a8e6a1"/><rect x="60" y="124" width="280" height="76" rx="6" fill="#fff4dc"/><rect x="158" y="84" width="84" height="116" rx="6" fill="#ff8a65"/><path d="M150 88L200 44L250 88z" fill="#2457c5"/><rect x="190" y="150" width="20" height="50" fill="#2457c5"/><g fill="#6fb6ff"><rect x="78" y="142" width="30" height="22" rx="3"/><rect x="122" y="142" width="30" height="22" rx="3"/><rect x="248" y="142" width="30" height="22" rx="3"/><rect x="292" y="142" width="30" height="22" rx="3"/></g><rect x="199" y="26" width="3" height="20" fill="#2457c5"/><path d="M202 26h22l-6 7 6 7h-22z" fill="#ffd34d"/><g fill="#7bd389"><circle cx="34" cy="176" r="20"/><circle cx="366" cy="176" r="20"/></g></symbol>
@@ -308,6 +320,18 @@ function sendEnquiry(form,out){
 }
 sendEnquiry($('f'),$('out'));
 sendEnquiry($('j'),$('jout'));
+</script>
+<script>
+(function(){
+  const bar=document.getElementById('appbar');
+  const closed=Number(localStorage.getItem('appbar-closed')||0);
+  if(closed && Date.now()-closed < 7*24*60*60*1000) return;
+  bar.hidden=false;
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst2').hidden=false;});
+  document.getElementById('inst2').onclick=()=>{if(dp){dp.prompt();dp=null;}};
+  document.getElementById('appx').onclick=()=>{bar.hidden=true;localStorage.setItem('appbar-closed',String(Date.now()));};
+})();
 </script>
 </body>
 </html>
