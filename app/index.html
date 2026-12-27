@@ -13,9 +13,7 @@
 :root{--bg:#ffffff;--card:#ffffff;--ink:#1c2a4a;--muted:#55627d;--line:#d9e1ef;--blue:#2457c5;--yellow:#ffc83d;--input:#ffffff;--btn-ink:#ffffff;
 --t-home:#ffffff;--t-notices:#e4f2ff;--t-homework:#e0f7eb;--t-fees:#fff3c6;--t-profile:#efe9ff;
 --b1:#fff3c6;--b2:#e4f2ff;--b3:#e0f7eb}
-:root[data-theme="dark"]{--bg:#0f1726;--card:#17223a;--ink:#eef2ff;--muted:#aab7d4;--line:#2c3c60;--blue:#3d6fe0;--input:#0f1726;
---t-home:#0f1726;--t-notices:#16233d;--t-homework:#13302a;--t-fees:#2f2a1a;--t-profile:#221d3a;
---b1:#3b3420;--b2:#1a2b4a;--b3:#173a31}
+:root[data-theme="dark"]{--bg:#000000;--card:#121212;--ink:#f2f2f2;--muted:#a0a0a0;--line:#2a2a2a;--blue:#3d6fe0;--input:#0a0a0a;--t-home:#000000;--t-notices:#000000;--t-homework:#000000;--t-fees:#000000;--t-profile:#000000;--b1:#1c1a10;--b2:#0e1626;--b3:#0e1f19}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.6 Mukta,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px;min-height:100vh}
 body[data-tab="home"] main{background:var(--t-home)}
@@ -87,7 +85,7 @@ const DEFAULT_ADS=[
  'Faculty positions: send your application through the Careers section of our website.'
 ];
 let session=get('session',null), mode='login', tab='home', deferred=null;
-let editing={n:null,h:null,f:null};
+let editing={n:null,h:null,f:null,a:null};
 const isStaff=()=>session.role!=='parent';
 
 function applyTheme(){
@@ -95,7 +93,7 @@ function applyTheme(){
   const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=dark?'dark':'light';
 }
-function go(t){tab=t;editing={n:null,h:null,f:null};render();}
+function go(t){tab=t;editing={n:null,h:null,f:null,a:null};render();}
 
 function render(){
   applyTheme();
@@ -161,6 +159,7 @@ function homeView(){
 function noticesView(){
   const list=get('notices',[]), ads=get('ads',DEFAULT_ADS), staff=isStaff();
   const ed=editing.n!=null?list[editing.n]:null;
+  const ea=editing.a;
   $('#app').innerHTML=`<h2>Notices</h2>
   ${staff?`<form id="nf" class="card"><h3>${ed?'Edit notice':'New notice'}</h3>
     <label>Title<input name="t" required value="${esc(ed?ed.t:'')}"></label>
@@ -169,8 +168,8 @@ function noticesView(){
   ${list.length?list.map((n,i)=>`<div class="card"><b>${esc(n.t)}</b><div class="meta">${esc(n.by)} · ${esc(n.d)}${n.u?' · edited':''}</div><p>${esc(n.m)}</p>
     ${staff?`<div class="row"><button class="alt" data-en="${i}">Edit</button><button class="alt" data-dn="${i}">Delete</button></div>`:''}</div>`).join(''):'<div class="card meta">No notices yet.</div>'}
   <h2>School updates</h2>
-  ${session.role==='office'?`<form id="af2" class="card"><label>New advertisement for the home page<textarea name="x" rows="2" required></textarea></label><button>Post advertisement</button></form>`:''}
-  ${ads.map(a=>`<div class="card"><p>${esc(a)}</p></div>`).join('')}
+  ${session.role==='office'?`<form id="af2" class="card"><h3>${ea!=null?'Edit update':'New update'}</h3><label>Advertisement or school update<textarea name="x" rows="2" required>${esc(ea!=null?ads[ea]:'')}</textarea></label><button>${ea!=null?'Save changes':'Post update'}</button>${ea!=null?'<button type="button" id="ca" class="alt" style="margin-top:8px">Cancel</button>':''}</form>`:''}
+  ${ads.map((a,i)=>`<div class="card"><p>${esc(a)}</p>${session.role==='office'?`<div class="row"><button class="alt" data-ea="${i}">Edit</button><button class="alt" data-da="${i}">Delete</button></div>`:''}</div>`).join('')}
   <h2>Quotes</h2>
   ${QUOTES.map(q=>`<div class="card"><p>“${esc(q[0])}”</p><div class="meta">${esc(q[1])}</div></div>`).join('')}`;
 
@@ -184,7 +183,14 @@ function noticesView(){
     document.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{if(confirm('Delete this notice?')){list.splice(Number(b.dataset.dn),1);put('notices',list);editing.n=null;noticesView();}});
     if($('#cn')) $('#cn').onclick=()=>{editing.n=null;noticesView();};
   }
-  if(session.role==='office') $('#af2').onsubmit=e=>{e.preventDefault();put('ads',[String(new FormData(e.target).get('x')),...ads]);noticesView();};
+  if(session.role==='office'){
+    $('#af2').onsubmit=e=>{e.preventDefault();const x=String(new FormData(e.target).get('x'));
+      if(ea!=null){ads[ea]=x;editing.a=null;}else ads.unshift(x);
+      put('ads',ads);noticesView();};
+    document.querySelectorAll('[data-ea]').forEach(b=>b.onclick=()=>{editing.a=Number(b.dataset.ea);noticesView();window.scrollTo(0,0);});
+    document.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{if(confirm('Delete this update?')){ads.splice(Number(b.dataset.da),1);put('ads',ads);editing.a=null;noticesView();}});
+    if($('#ca')) $('#ca').onclick=()=>{editing.a=null;noticesView();};
+  }
 }
 
 function homeworkView(){
