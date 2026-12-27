@@ -116,7 +116,7 @@ function authView(){
   <form id="af" class="card">
     ${su?'<label>Full name<input name="name" required></label>':''}
     <label>Role<select name="role"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="office">Office staff</option></select></label>${su?'<label id="sid" class="hidden">Staff ID (8 digits, teachers and office staff)<input name="staffId" inputmode="numeric" maxlength="8" placeholder="12345678"></label>':''}
-    <label>Mobile number<input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" required></label>
+    ${su?'<label>Mobile number<input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" required></label><label>Email address<input name="email" type="email" required></label>':'<label>Mobile number or Staff ID (teachers and office staff)<input name="mobile" type="tel" inputmode="numeric" pattern="([0-9]{10}|[0-9]{8})" required></label>'}
     <label>Password (at least 6 characters)<input name="pass" type="password" minlength="6" required></label>
     ${su?'<label>Student name (parents)<input name="student"></label><label>Class (for example, Class 5)<input name="cls"></label>':''}
     <button>${su?'Create account':'Log in'}</button>
@@ -136,10 +136,10 @@ function authView(){
         if(STAFF_IDS[f.staffId]!==f.role) return alert('This staff ID is not valid for this role. Please check it with the school office.');
         if(users.some(x=>x.staffId===f.staffId)) return alert('This staff ID has already been used to create an account.');
       }
-      u={name:f.name,role:f.role,mobile:f.mobile,hash:h,student:f.student||'',cls:f.cls||'',staffId:f.role!=='parent'?f.staffId:''};
+      u={name:f.name,role:f.role,mobile:f.mobile,email:f.email||'',hash:h,student:f.student||'',cls:f.cls||'',staffId:f.role!=='parent'?f.staffId:''};
       users.push(u); put('users',users);
     } else {
-      u=users.find(x=>x.mobile===f.mobile&&x.hash===h&&x.role===f.role);
+      u=users.find(x=>(x.mobile===f.mobile||(x.staffId&&x.staffId===f.mobile))&&x.hash===h&&x.role===f.role);
       if(!u) return alert('Mobile, role or password is not correct, or no account exists. Please sign up first.');
     }
     session={name:u.name,role:u.role,mobile:u.mobile,student:u.student,cls:u.cls};
@@ -276,11 +276,25 @@ function profileView(){
   <div class="tabs">${[['light','Light'],['dark','Dark'],['system','System']].map(([v,l])=>`<button class="${t===v?'':'alt'}" data-th="${v}">${l}</button>`).join('')}</div>
   <h2>App</h2>
   <button id="inst" class="alt">Install app on this phone</button>
+  <h2>Delete account</h2>
+  <form id="da" class="card"><p class="meta">This removes your account and your payment receipts from this phone. Notices and homework posted by staff stay for the school's records.</p>
+    <label>Enter your password to confirm<input name="pass" type="password" required></label>
+    <button style="background:#b3261e;border-color:#b3261e">Delete my account</button></form>
   <button id="out" class="alt" style="margin-top:10px">Log out</button>
   <p class="meta" style="margin-top:12px">If the install button does nothing, open the browser menu (⋮) and tap "Install app" or "Add to Home screen".</p>`;
   document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{put('theme',b.dataset.th);render();});
   $('#inst').onclick=()=>{if(deferred){deferred.prompt();deferred=null;}};
   $('#out').onclick=()=>{session=null;localStorage.removeItem('session');mode='login';tab='home';render();};
+  $('#da').onsubmit=async e=>{e.preventDefault();
+    const h=await hash(new FormData(e.target).get('pass'));
+    const users=get('users',[]);
+    const me=users.find(x=>x.mobile===session.mobile);
+    if(!me||me.hash!==h) return alert('Password is not correct.');
+    if(!confirm('Delete your account? This cannot be undone.')) return;
+    put('users',users.filter(x=>x!==me));
+    put('receipts',get('receipts',[]).filter(r=>r.mobile!==session.mobile));
+    session=null;localStorage.removeItem('session');mode='login';tab='home';render();
+    alert('Your account has been deleted.');};
 }
 
 document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>go(b.dataset.t));
