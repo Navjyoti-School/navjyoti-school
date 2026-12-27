@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navjyoti Public Senior Secondary School, Mal</title>
+<meta name="claude:search" content="Website of Navjyoti Public Senior Secondary School in Mal, a private school from Nursery to Class 12 under the RBSE board. Visitors can see the classes, the PCM, PCB and Arts streams, a list of campus facilities, illustrated views, an admission enquiry form, a faculty job enquiry form and contact details. Light and colorful design.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2457c5;--yellow:#ffc83d;--ink:#1c2a4a;--muted:#55627d;--paper:#fffdf8;--card:#fff;--card-ink:#1c2a4a;--sky:#e4f2ff;--sun:#fff3c6;--mint:#e0f7eb;--lilac:#efe9ff;--peach:#ffe9de;--pink:#ffe7f1;--line:#d9e1ef;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 Mukta,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#d6eaff;z-index:12}
+h1,h2,h3{font-family:"Yatra One",Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2.1rem,4.8vw,3.4rem);margin-bottom:.4em}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:.4em}
+h3{font-size:1.3rem;margin-bottom:.3em}
+p{margin:0 0 1em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 5vw}
+section[id]{padding:clamp(56px,7vw,88px) 0;scroll-margin-top:calc(140px + env(safe-area-inset-top,0px))}
+.lede{color:var(--muted);max-width:62ch;font-size:1.08rem}
+.btn{display:inline-block;background:var(--blue);color:#fff;font:700 1rem/1.2 Mukta,sans-serif;padding:12px 24px;border:2px solid var(--blue);border-radius:999px;text-decoration:none;cursor:pointer}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn.o{background:#fff;color:#1c2a4a;border-color:#fff}
+.top{background:#d6eaff;color:#1c2a4a;font-size:.95rem}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:9px;padding-bottom:9px}
+.top a{text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);box-shadow:0 3px 0 var(--yellow)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 1.1rem/1.25 "Yatra One",Georgia,serif}
+.brand svg{width:46px;height:46px;flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--yellow)}
+.hero{background:linear-gradient(120deg,var(--sky),var(--sun) 85%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding-top:72px;padding-bottom:112px}
+.hero p{font-size:1.15rem;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{background:#fff;color:#1c2a4a;border-radius:999px;padding:6px 16px;font-weight:600}
+.slider{background:#fff;border-radius:26px;padding:12px;box-shadow:0 12px 34px rgba(28,42,74,.14)}
+.frame{border-radius:18px;overflow:hidden}
+.frame svg{display:block;width:100%;height:auto}
+.slide{display:none}
+.slide.on{display:block}
+.ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.ctl button{border:0;border-radius:999px;cursor:pointer;background:var(--blue);color:#fff;font:700 1.2rem/1 Mukta,sans-serif;width:40px;height:40px;padding:0}
+.ctl .dot{width:12px;height:12px;background:#c7d3ec}
+.ctl .dot[aria-current="true"]{background:var(--yellow)}
+.quick{position:relative;margin-top:-56px;padding-bottom:28px}
+.quick .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.quick a{background:#fff;color:#1c2a4a;border-radius:18px;padding:16px 18px;font-weight:700;text-decoration:none;border-left:6px solid var(--yellow);box-shadow:0 8px 22px rgba(28,42,74,.1)}
+.s-classes{background:var(--mint)}
+.s-streams{background:var(--lilac)}
+.s-facilities{background:var(--sky)}
+.s-gallery{background:var(--pink)}
+.s-notices{background:var(--sun)}.s-careers{background:var(--lilac)}.s-quotes{background:var(--sky)}.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}.quotes blockquote{margin:0;background:#fff;color:#1c2a4a;border-radius:20px;padding:26px;font-size:1.1rem}.quotes p{margin:0}.quotes cite{display:block;margin-top:14px;font-style:normal;font-weight:700;color:var(--blue)}
+.s-admission{background:var(--peach)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:30px}
+.levels div{background:var(--card);color:var(--card-ink);border-radius:18px;padding:20px 18px;border-top:6px solid var(--yellow)}
+.levels div:nth-child(2n){border-top-color:var(--blue)}
+.levels b{display:block;font:400 1.3rem/1.25 "Yatra One",Georgia,serif;margin-bottom:6px}
+.levels span{color:#55627d}
+.streams{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.streams article{border-radius:22px;padding:26px 24px;color:#1c2a4a}
+.pm{background:#cfe5ff}
+.pb{background:#cdf3df}
+.ar{background:#ffdccb}
+.streams ul{list-style:none;margin:0;padding:0}
+.streams li{padding:9px 0;border-bottom:1px solid rgba(28,42,74,.14)}
+.streams li:last-child{border-bottom:0}
+.note{margin-top:22px;color:var(--muted)}
+.facs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:30px}
+.fac{background:var(--card);color:var(--card-ink);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;font-weight:600}
+.ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#1c2a4a}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fac:nth-child(6n+1) .ic{background:#ffe0d3}
+.fac:nth-child(6n+2) .ic{background:#d7ecff}
+.fac:nth-child(6n+3) .ic{background:#d8f6e6}
+.fac:nth-child(6n+4) .ic{background:#fff0bf}
+.fac:nth-child(6n+5) .ic{background:#eadfff}
+.fac:nth-child(6n+6) .ic{background:#ffd9ea}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:30px}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;background:var(--card);color:var(--card-ink)}
+.gal figcaption{padding:12px 16px;font-weight:600}
+.notices{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:760px}
+.notices li{background:var(--card);color:var(--card-ink);border-radius:16px;padding:14px 18px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 22px;margin-top:28px;padding:28px;background:var(--card);color:var(--card-ink);border-radius:24px;max-width:940px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;width:100%;padding:11px 12px;border:1px solid #b8c3dc;border-radius:12px;background:#fff;color:#1c2a4a}
+.full{grid-column:1/-1}
+form .btn{justify-self:start;cursor:pointer}
+#out{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.contact div{border-radius:20px;padding:24px;background:#d7ecff;color:#1c2a4a}
+.contact div+div{background:#fff0bf}
+.contact a{display:inline-block;margin-top:4px;font-size:1.2rem;font-weight:700;color:inherit;text-decoration:none;border-bottom:2px solid currentColor}
+footer{background:#e4f2ff;color:#1c2a4a;padding:48px 0}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+footer h3{color:var(--blue);font-size:1.15rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:6px 0}
+footer a{text-decoration:none}
+footer p{margin:0}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-bottom:70px}.streams{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="bk" width="34" height="50" patternUnits="userSpaceOnUse"><rect width="8" height="50" fill="#ff8a65"/><rect x="10" width="6" height="50" fill="#ffd34d"/><rect x="18" width="10" height="50" fill="#7bd389"/><rect x="30" width="4" height="50" fill="#6fb6ff"/></pattern>
+<symbol id="s-campus" viewBox="0 0 400 260"><rect width="400" height="260" fill="#cfeaff"/><circle cx="330" cy="58" r="30" fill="#ffd34d"/><g fill="#fff"><ellipse cx="88" cy="58" rx="32" ry="13"/><ellipse cx="124" cy="48" rx="24" ry="12"/></g><rect y="196" width="400" height="64" fill="#a8e6a1"/><rect x="60" y="124" width="280" height="76" rx="6" fill="#fff4dc"/><rect x="158" y="84" width="84" height="116" rx="6" fill="#ff8a65"/><path d="M150 88L200 44L250 88z" fill="#2457c5"/><rect x="190" y="150" width="20" height="50" fill="#2457c5"/><g fill="#6fb6ff"><rect x="78" y="142" width="30" height="22" rx="3"/><rect x="122" y="142" width="30" height="22" rx="3"/><rect x="248" y="142" width="30" height="22" rx="3"/><rect x="292" y="142" width="30" height="22" rx="3"/></g><rect x="199" y="26" width="3" height="20" fill="#2457c5"/><path d="M202 26h22l-6 7 6 7h-22z" fill="#ffd34d"/><g fill="#7bd389"><circle cx="34" cy="176" r="20"/><circle cx="366" cy="176" r="20"/></g></symbol>
+<symbol id="s-lab" viewBox="0 0 400 260"><rect width="400" height="260" fill="#dff7ea"/><rect x="40" y="46" width="320" height="86" rx="10" fill="#fff"/><rect y="170" width="400" height="90" fill="#bfe8d2"/><rect x="50" y="150" width="300" height="20" rx="4" fill="#8fd1ad"/><rect x="96" y="100" width="28" height="50" rx="5" fill="#fff" stroke="#2457c5" stroke-width="3"/><rect x="100" y="122" width="20" height="24" fill="#7bd389"/><path d="M180 96h16v14l16 30a5 5 0 0 1-4 7h-40a5 5 0 0 1-4-7l16-30z" fill="#fff" stroke="#2457c5" stroke-width="3"/><path d="M171 128h35l5 14h-45z" fill="#ff8a65"/><rect x="268" y="86" width="14" height="64" rx="7" fill="#fff" stroke="#2457c5" stroke-width="3"/><rect x="271" y="118" width="8" height="30" fill="#6fb6ff"/><rect x="296" y="96" width="14" height="54" rx="7" fill="#fff" stroke="#2457c5" stroke-width="3"/><rect x="299" y="124" width="8" height="24" fill="#ffd34d"/></symbol>
+<symbol id="s-class" viewBox="0 0 400 260"><rect width="400" height="260" fill="#fff4dc"/><rect x="66" y="26" width="268" height="112" rx="8" fill="#2457c5"/><path d="M104 70h140M104 92h90" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="20" y="40" width="30" height="74" rx="4" fill="#cfeaff"/><rect x="350" y="40" width="30" height="74" rx="4" fill="#cfeaff"/><rect y="196" width="400" height="64" fill="#f5d9a8"/><g fill="#e89f5e"><rect x="56" y="150" width="96" height="10" rx="3"/><rect x="68" y="160" width="6" height="36"/><rect x="132" y="160" width="6" height="36"/><rect x="248" y="150" width="96" height="10" rx="3"/><rect x="260" y="160" width="6" height="36"/><rect x="324" y="160" width="6" height="36"/></g></symbol>
+<symbol id="s-library" viewBox="0 0 400 260"><rect width="400" height="260" fill="#efe9ff"/><rect x="30" y="34" width="340" height="186" rx="8" fill="#c9b8f5"/><g fill="#8f76d9"><rect x="46" y="60" width="308" height="8"/><rect x="46" y="120" width="308" height="8"/><rect x="46" y="180" width="308" height="8"/></g><rect x="46" y="68" width="308" height="52" fill="url(#bk)"/><rect x="46" y="128" width="308" height="52" fill="url(#bk)"/><rect x="46" y="188" width="308" height="30" fill="url(#bk)"/></symbol>
+<symbol id="s-computer" viewBox="0 0 400 260"><rect width="400" height="260" fill="#dff1ff"/><rect y="176" width="400" height="84" fill="#bfe3ff"/><rect y="150" width="400" height="12" rx="4" fill="#c9a374"/><g fill="#2457c5"><rect x="36" y="64" width="100" height="70" rx="6"/><rect x="150" y="64" width="100" height="70" rx="6"/><rect x="264" y="64" width="100" height="70" rx="6"/><rect x="78" y="134" width="16" height="16"/><rect x="192" y="134" width="16" height="16"/><rect x="306" y="134" width="16" height="16"/></g><g fill="#8fd0ff"><rect x="44" y="72" width="84" height="48" rx="3"/><rect x="158" y="72" width="84" height="48" rx="3"/><rect x="272" y="72" width="84" height="48" rx="3"/></g></symbol>
+<symbol id="s-sports" viewBox="0 0 400 260"><rect width="400" height="260" fill="#fff1c9"/><circle cx="326" cy="54" r="28" fill="#ffd34d"/><rect y="140" width="400" height="120" fill="#8fdc84"/><path d="M40 210h320" stroke="#fff" stroke-width="3"/><path d="M96 150V112H180V150" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="270" cy="186" r="18" fill="#fff" stroke="#2457c5" stroke-width="3"/><path d="M270 170l6 5-2 7h-8l-2-7z" fill="#2457c5"/></symbol>
+<symbol id="i-smart" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 11l3 3 5-5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-2.5L14 9V3M7.5 15h9"/></symbol>
+<symbol id="i-math" viewBox="0 0 24 24"><path d="M4 20L20 4M8 16l2 2M11 13l2 2M14 10l2 2M17 7l2 2"/></symbol>
+<symbol id="i-comp" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-art" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="9" r="1.3"/><circle cx="12" cy="7" r="1.3"/><circle cx="16" cy="9" r="1.3"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-stage" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></symbol>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4.2h-4.4L8.5 10.5z"/></symbol>
+<symbol id="i-court" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18"/></symbol>
+<symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21l-1-3M16 21l1-3"/><circle cx="8.5" cy="15" r=".8"/><circle cx="15.5" cy="15" r=".8"/></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><circle cx="13" cy="13" r="7"/><circle cx="13" cy="13" r="3"/><path d="M4 3v6M7 3v6M4 9h3M5.5 9v12"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+</defs></svg>
+<div class="top"><div class="wrap"><span>Nursery to Class 12, RBSE board</span><span><a href="tel:+919928992557">+91 99289 92557</a> &nbsp; <a href="mailto:navjyotimal2004@gmail.com">navjyotimal2004@gmail.com</a></span></div></div>
+<header><div class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34a14 14 0 0 1 28 0z" fill="#ffc83d"/><path d="M24 17V12M12 22L9 19M36 22l3-3M8 34H3M40 34h5M4 40h40" fill="none" stroke="#2457c5" stroke-width="3" stroke-linecap="round"/></svg><span>Navjyoti Public Senior Secondary School, Mal</span></a>
+<nav aria-label="Main"><ul>
+<li><a href="#about">About</a></li><li><a href="#classes">Classes</a></li><li><a href="#streams">Streams</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#careers">Careers</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+<a class="btn y" href="#admission">Apply now</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div>
+<h1>Navjyoti Public Senior Secondary School</h1>
+<p>A private school in Mal for students from Nursery to Class 12, with PCM, PCB and Arts streams under the RBSE board.</p>
+<div class="chips"><span>Nursery to Class 12</span><span>3 streams</span><span>RBSE board</span></div>
+<div class="acts"><a class="btn y" href="#admission">Apply for admission</a><a class="btn o" href="tel:+919928992557">Call the school</a></div>
+</div>
+<div class="slider">
+<div class="frame slide on"><svg viewBox="0 0 400 260" role="img" aria-label="Campus illustration"><use href="#s-campus" width="400" height="260"/></svg></div>
+<div class="frame slide"><svg viewBox="0 0 400 260" role="img" aria-label="Science laboratory illustration"><use href="#s-lab" width="400" height="260"/></svg></div>
+<div class="frame slide"><svg viewBox="0 0 400 260" role="img" aria-label="Classroom illustration"><use href="#s-class" width="400" height="260"/></svg></div>
+<div class="ctl"><button id="prev" aria-label="Previous slide">‹</button><button class="dot" aria-label="Slide 1" aria-current="true"></button><button class="dot" aria-label="Slide 2" aria-current="false"></button><button class="dot" aria-label="Slide 3" aria-current="false"></button><button id="next" aria-label="Next slide">›</button></div>
+</div>
+</div></div>
+<div class="quick"><div class="wrap">
+<a href="#admission">Admissions</a><a href="#classes">Classes</a><a href="#streams">Streams</a><a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="#contact">Contact us</a>
+</div></div>
+<section id="about"><div class="wrap">
+<h2>About the school</h2>
+<p class="lede">Navjyoti means “new light”, and that idea guides everything we do at Navjyoti Public Senior Secondary School in Mal. We are a private school for students from Nursery to Class 12, running under the RBSE board, so families can follow their child’s education in one place from the first day in nursery through to the senior secondary examinations. Our teachers work to build a strong foundation in every subject and give each student the attention and guidance they need to grow at their own pace.</p><p class="lede">In the senior classes, students choose from PCM, PCB or Arts streams, so they can build on their interests and prepare for the next stage of study or work. Learning does not stop at the classroom door. We encourage students to take part in sports, music, art and library reading, because we believe a good school grows curiosity and confidence as well as marks. We want every child to feel safe, respected and encouraged to ask questions.</p>
+</div></section>
+<section id="classes" class="s-classes"><div class="wrap">
+<h2>Classes from Nursery to Class 12</h2>
+<div class="levels">
+<div><b>Pre-primary</b><span>Nursery, LKG and UKG</span></div>
+<div><b>Primary</b><span>Classes 1 to 5</span></div>
+<div><b>Middle</b><span>Classes 6 to 8</span></div>
+<div><b>Secondary</b><span>Classes 9 and 10</span></div>
+<div><b>Senior secondary</b><span>Classes 11 and 12, with streams</span></div>
+</div>
+</div></section>
+<section id="streams" class="s-streams"><div class="wrap">
+<h2>Our streams</h2>
+<p class="lede">Senior secondary students can choose from these streams.</p>
+<div class="streams">
+<article class="pm"><h3>PCM</h3><ul><li>Physics</li><li>Chemistry</li><li>Mathematics</li></ul></article>
+<article class="pb"><h3>PCB</h3><ul><li>Physics</li><li>Chemistry</li><li>Biology</li></ul></article>
+<article class="ar"><h3>Arts</h3><ul><li>English Literature</li><li>Sanskrit Literature</li><li>Geography</li></ul></article>
+</div>
+<p class="note">Board examinations for Class 10 and Class 12 are conducted by RBSE (Board of Secondary Education, Rajasthan).</p>
+</div></section>
+<section id="facilities" class="s-facilities"><div class="wrap">
+<h2>Facilities</h2>
+<p class="lede">Campus facilities.</p>
+<div class="facs">
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-smart"/></svg></span>Smart classrooms</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-lab"/></svg></span>Science laboratories</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-math"/></svg></span>Mathematics lab</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-comp"/></svg></span>Computer lab</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span>Library and reading room</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-art"/></svg></span>Art and craft room</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-music"/></svg></span>Music room</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-stage"/></svg></span>Auditorium</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-ball"/></svg></span>Playground</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-court"/></svg></span>Indoor sports hall</div>
+
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>Play area for early years</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-bus"/></svg></span>School transport</div>
+
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-cross"/></svg></span>Medical room</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-drop"/></svg></span>Safe drinking water</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>CCTV security</div>
+<div class="fac"><span class="ic"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>Power backup</div>
+</div>
+</div></section>
+<section id="gallery" class="s-gallery"><div class="wrap">
+<h2>Gallery</h2>
+<p class="lede">Illustrated views of campus spaces.</p>
+<div class="gal">
+<figure><div class="frame"><svg viewBox="0 0 400 260" role="img" aria-label="Campus"><use href="#s-campus" width="400" height="260"/></svg></div><figcaption>Campus</figcaption></figure>
+<figure><div class="frame"><svg viewBox="0 0 400 260" role="img" aria-label="Classroom"><use href="#s-class" width="400" height="260"/></svg></div><figcaption>Classroom</figcaption></figure>
+<figure><div class="frame"><svg viewBox="0 0 400 260" role="img" aria-label="Science laboratory"><use href="#s-lab" width="400" height="260"/></svg></div><figcaption>Science laboratory</figcaption></figure>
+<figure><div class="frame"><svg viewBox="0 0 400 260" role="img" aria-label="Library"><use href="#s-library" width="400" height="260"/></svg></div><figcaption>Library</figcaption></figure>
+<figure><div class="frame"><svg viewBox="0 0 400 260" role="img" aria-label="Computer lab"><use href="#s-computer" width="400" height="260"/></svg></div><figcaption>Computer lab</figcaption></figure>
+<figure><div class="frame"><svg viewBox="0 0 400 260" role="img" aria-label="Playground"><use href="#s-sports" width="400" height="260"/></svg></div><figcaption>Playground</figcaption></figure>
+</div>
+</div></section>
+<section id="notices" class="s-notices"><div class="wrap">
+<h2>Notices</h2>
+<ul class="notices">
+<li>Send an admission enquiry using the form below.</li>
+<li>For exam dates, holidays and fees, please call the school office.</li>
+</ul>
+</div></section>
+<section id="admission" class="s-admission"><div class="wrap">
+<h2>Admission enquiry</h2>
+<p class="lede">Fill in the form and WhatsApp and your email app will open with your details ready. Press Send in both.</p><p>Or email us directly at <a href="mailto:navjyotimal2004@gmail.com">navjyotimal2004@gmail.com</a>.</p>
+<form id="f">
+<label>Student’s name<input id="s" required></label>
+<label>Parent’s name<input id="p" required></label>
+<label>Class wanted<select id="c" required><option value="">Choose a class</option></select></label>
+<label>Stream wanted<select id="st"><option value="">Not applicable</option><option>PCM</option><option>PCB</option><option>Arts</option></select></label>
+<label>Parent’s mobile number<input id="m" type="tel" pattern="[+0-9 ]{10,15}" title="Enter a 10-digit mobile number" required></label>
+<label class="full">Message (optional)<textarea id="t" rows="3"></textarea></label>
+<button class="btn" type="submit">Prepare my enquiry</button>
+<div id="out" aria-live="polite"></div>
+</form>
+</div></section>
+<section id="careers" class="s-careers"><div class="wrap">
+<h2>Faculty job enquiry</h2>
+<p class="lede">Teachers and staff can request an interview here. WhatsApp and your email app will open with the application ready, so you can attach your CV in the email.</p>
+<form id="j">
+<label>Full name<input id="jn" required></label>
+<label>Mobile number<input id="jm" type="tel" pattern="[+0-9 ]{10,15}" title="Enter a 10-digit mobile number" required></label>
+<label>Email address<input id="je" type="email" required></label>
+<label>Position applied for<select id="jp" required><option value="">Choose a position</option><option>Teacher</option><option>Head of department</option><option>Lab assistant</option><option>Office staff</option><option>Other</option></select></label>
+<label>Subject(s) you can teach<input id="js"></label>
+<label>Highest qualification<input id="jq" required></label>
+<label>Total teaching experience (years)<input id="jx" type="number" min="0" max="60" required></label>
+<label>Present or last school<input id="jl"></label>
+<label>Preferred interview date<input id="jd" type="date" required></label>
+<label class="full">Brief message (optional)<textarea id="jt" rows="3"></textarea></label>
+<button class="btn" type="submit">Request interview</button>
+<div id="jout" aria-live="polite"></div>
+</form>
+</div></section>
+<section id="quotes" class="s-quotes"><div class="wrap">
+<h2>Words that inspire us</h2>
+<div class="quotes">
+<blockquote><p>“The highest education is that which does not merely give us information but makes our life in harmony with all existence.”</p><cite>Rabindranath Tagore</cite></blockquote>
+<blockquote><p>“Education is the most powerful weapon which you can use to change the world.”</p><cite>Nelson Mandela</cite></blockquote>
+<blockquote><p>“Dream is not that which you see while sleeping; it is something that does not let you sleep.”</p><cite>A. P. J. Abdul Kalam</cite></blockquote>
+</div>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2>Contact us</h2>
+<p class="lede">Call or email the school office.</p>
+<div class="contact">
+<div><h3>Email</h3><a href="mailto:navjyotimal2004@gmail.com">navjyotimal2004@gmail.com</a></div>
+<div><h3>Mobile</h3><a href="tel:+919928992557">+91 99289 92557</a><br><a href="tel:+918696566146">+91 86965 66146</a></div>
+</div>
+</div></section>
+<footer><div class="wrap">
+<div><h3>Navjyoti Public Senior Secondary School</h3><p>Mal. Nursery to Class 12 under the RBSE board.</p></div>
+<div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#classes">Classes</a></li><li><a href="#streams">Streams</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#admission">Admission</a></li></ul></div>
+<div><h3>Contact</h3><p><a href="mailto:navjyotimal2004@gmail.com">navjyotimal2004@gmail.com</a></p><p><a href="tel:+919928992557">+91 99289 92557</a><br><a href="tel:+918696566146">+91 86965 66146</a></p><p><a href="#top">Back to top</a></p></div>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+['Nursery','LKG','UKG'].concat(Array.from({length:12},(_,i)=>'Class '+(i+1))).forEach(o=>$('c').add(new Option(o)));
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];
+let n=0;
+const show=k=>{n=(k+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)))};
+$('prev').onclick=()=>show(n-1);
+$('next').onclick=()=>show(n+1);
+dots.forEach((d,i)=>d.onclick=()=>show(i));
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim()||'-';
+  const msg='Admission enquiry\nStudent: '+v('s')+'\nParent: '+v('p')+'\nClass: '+v('c')+'\nStream: '+v('st')+'\nMobile: '+v('m')+'\nMessage: '+v('t');
+  const wa=Object.assign(document.createElement('a'),{className:'btn',target:'_blank',rel:'noopener',textContent:'Send on WhatsApp',href:'https://wa.me/919928992557?text='+encodeURIComponent(msg)});
+  const em=Object.assign(document.createElement('a'),{className:'btn o',textContent:'Send by email',href:'mailto:navjyotimal2004@gmail.com?subject='+encodeURIComponent('Admission enquiry')+'&body='+encodeURIComponent(msg)});
+  $('out').replaceChildren(wa,em);go('Admission enquiry',msg);
+});
+const go=(subject,msg)=>{window.open('https://wa.me/919928992557?text='+encodeURIComponent(msg),'_blank');const a=document.createElement('a');a.href='mailto:navjyotimal2004@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);document.body.append(a);a.click();a.remove();};
+$('j').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim()||'-';
+  const msg='Faculty job enquiry\nName: '+v('jn')+'\nMobile: '+v('jm')+'\nEmail: '+v('je')+'\nPosition: '+v('jp')+'\nSubjects: '+v('js')+'\nQualification: '+v('jq')+'\nExperience (years): '+v('jx')+'\nPresent or last school: '+v('jl')+'\nPreferred interview date: '+v('jd')+'\nMessage: '+v('jt');
+  go('Faculty job enquiry',msg);
+  $('jout').textContent='WhatsApp and your email app are opening with the application ready. Press Send in both, and attach your CV in the email.';
+});
+</script>
+</body>
+</html>
