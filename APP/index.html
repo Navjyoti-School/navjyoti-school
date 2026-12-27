@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<title>Navjyoti School App</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2457c5;--yellow:#ffc83d;--ink:#1c2a4a;--muted:#55627d;--line:#d9e1ef;--sky:#e4f2ff;--sun:#fff3c6;--mint:#e0f7eb;--pink:#ffe7f1}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Mukta,system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:78px;min-height:100vh}
+body[data-tab="notices"] main{background:var(--sky)}
+body[data-tab="homework"] main{background:var(--mint)}
+body[data-tab="fees"] main{background:var(--sun)}
+body[data-tab="more"] main{background:var(--pink)}
+header{background:#fff;box-shadow:0 3px 0 var(--yellow);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header svg{width:44px;height:44px;flex:none}
+header .name{display:block;font:400 1.15rem/1.25 "Yatra One",Georgia,serif;color:var(--ink)}
+header small{display:block;font:400 .85rem Mukta,sans-serif;color:var(--muted)}
+main{padding:16px;max-width:620px;margin:0 auto;min-height:calc(100vh - 150px)}
+h2{font:400 1.35rem/1.2 "Yatra One",Georgia,serif;color:var(--ink);margin:14px 0 10px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff;color:var(--ink)}
+.meta{color:var(--muted);font-size:.9rem}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);padding:10px 12px;border-radius:12px;font-size:.92rem;margin-bottom:12px}
+label{display:grid;gap:4px;font-weight:600;margin-bottom:10px}
+input,select,textarea{font:inherit;font-weight:400;padding:10px;border:1px solid #b8c3d0;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+button{font:700 1rem Mukta,sans-serif;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:999px;padding:11px 20px;cursor:pointer;width:100%;margin-top:4px}
+button.alt{background:#fff;color:var(--blue)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:#fff;color:var(--muted);padding:12px 4px;font-size:.9rem;margin:0}
+nav button.on{color:var(--blue);font-weight:700;box-shadow:inset 0 3px 0 var(--yellow)}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34a14 14 0 0 1 28 0z" fill="#ffc83d"/><path d="M24 17V12M12 22L9 19M36 22l3-3M8 34H3M40 34h5M4 40h40" fill="none" stroke="#2457c5" stroke-width="3" stroke-linecap="round"/></svg><div><span class="name">Navjyoti School</span><small id="sub">Mal · Nursery to Class 12</small></div></header>
+<main id="app"></main>
+<nav id="menu" class="hidden">
+<button data-t="notices">Notices</button><button data-t="homework">Homework</button><button data-t="fees">Fees</button><button data-t="more">More</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').trim().toLowerCase();
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const today=()=>new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const roleName=()=>({parent:'Parent',teacher:'Teacher',office:'Office staff'})[session.role];
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const QUOTES=[
+ ['The highest education is that which does not merely give us information but makes our life in harmony with all existence.','Rabindranath Tagore'],
+ ['Education is the most powerful weapon which you can use to change the world.','Nelson Mandela'],
+ ['Dream is not that which you see while sleeping; it is something that does not let you sleep.','A. P. J. Abdul Kalam']
+];
+const DEFAULT_ADS=['Admissions are open for Nursery to Class 12. Enquire at the school office or through the website.'];
+let session=get('session',null), mode='login', tab='notices', deferred=null;
+
+function render(){
+  $('#menu').classList.toggle('hidden',!session);
+  document.body.dataset.tab=session?tab:'auth';
+  if(!session) return authView();
+  $('#sub').textContent=session.name+' · '+roleName();
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  ({notices:noticesView,homework:homeworkView,fees:feesView,more:moreView})[tab]();
+}
+
+function authView(){
+  const su=mode==='signup';
+  $('#app').innerHTML=`<h2>${su?'Create an account':'Log in'}</h2>
+  <div class="tabs"><button class="${su?'alt':''}" data-m="login">Log in</button><button class="${su?'':'alt'}" data-m="signup">Sign up</button></div>
+  <div class="note">Demo version: accounts and data are saved on this phone only. Shared school data and real payments need the school server, which is not connected yet.</div>
+  <form id="af" class="card">
+    ${su?'<label>Full name<input name="name" required></label>':''}
+    <label>Role<select name="role"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="office">Office staff</option></select></label>
+    <label>Mobile number<input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" required></label>
+    <label>Password (at least 6 characters)<input name="pass" type="password" minlength="6" required></label>
+    ${su?'<label>Student name (parents)<input name="student"></label><label>Class (for example, Class 5)<input name="cls"></label>':''}
+    <button>${su?'Create account':'Log in'}</button>
+  </form>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
+  $('#af').onsubmit=async e=>{
+    e.preventDefault();
+    const f=Object.fromEntries(new FormData(e.target));
+    const users=get('users',[]);
+    const h=await hash(f.pass);
+    let u;
+    if(su){
+      if(users.some(x=>x.mobile===f.mobile)) return alert('An account with this mobile number already exists. Please log in.');
+      u={name:f.name,role:f.role,mobile:f.mobile,hash:h,student:f.student||'',cls:f.cls||''};
+      users.push(u); put('users',users);
+    } else {
+      u=users.find(x=>x.mobile===f.mobile&&x.hash===h&&x.role===f.role);
+      if(!u) return alert('Mobile, role or password is not correct, or no account exists. Please sign up first.');
+    }
+    session={name:u.name,role:u.role,mobile:u.mobile,student:u.student,cls:u.cls};
+    put('session',session); tab='notices'; render();
+  };
+}
+
+function noticesView(){
+  const list=get('notices',[]), staff=session.role!=='parent';
+  $('#app').innerHTML=`<h2>Notices</h2>
+  ${staff?`<form id="nf" class="card"><label>Title<input name="t" required></label><label>Message<textarea name="m" rows="3" required></textarea></label><button>Post notice</button></form>`:''}
+  ${list.length?list.map(n=>`<div class="card"><b>${esc(n.t)}</b><div class="meta">${esc(n.by)} · ${esc(n.d)}</div><p>${esc(n.m)}</p></div>`).join(''):'<div class="card meta">No notices yet.</div>'}`;
+  if(staff) $('#nf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+    put('notices',[{t:f.get('t'),m:f.get('m'),by:session.name+' ('+roleName()+')',d:today()},...list]);noticesView();};
+}
+
+function homeworkView(){
+  const all=get('hw',[]), staff=session.role!=='parent';
+  const mine=staff?all:all.filter(h=>norm(h.c)===norm(session.cls)||norm(h.c)==='all classes');
+  $('#app').innerHTML=`<h2>Homework</h2>
+  ${staff?`<form id="hf" class="card"><label>Class<input name="c" placeholder="Class 5 or All classes" required></label><label>Subject<input name="s" required></label><label>Homework<textarea name="t" rows="3" required></textarea></label><label>Due date<input name="d" type="date" required></label><button>Post homework</button></form>`:''}
+  ${mine.length?mine.map(h=>`<div class="card"><b>${esc(h.s)} · ${esc(h.c)}</b><div class="meta">Due ${esc(h.due)} · posted by ${esc(h.by)}</div><p>${esc(h.t)}</p></div>`).join(''):'<div class="card meta">No homework posted yet.</div>'}`;
+  if(staff) $('#hf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+    put('hw',[{c:f.get('c').trim(),s:f.get('s'),t:f.get('t'),due:f.get('d'),by:session.name},...all]);homeworkView();};
+}
+
+function feesView(){
+  const fees=get('fees',{}), pays=get('receipts',[]);
+  if(session.role==='parent'){
+    const fe=fees[norm(session.cls)], total=fe?Number(fe.v):0;
+    const mine=pays.filter(r=>r.mobile===session.mobile);
+    const paid=mine.reduce((a,r)=>a+Number(r.amount),0), due=Math.max(0,total-paid);
+    $('#app').innerHTML=`<h2>Fees</h2>
+    <div class="card"><div class="meta">${esc(session.student||'Student')} · ${esc(session.cls||'Class not set')}</div>
+    ${total?`<p>Total fee: <b>${money(total)}</b><br>Paid so far: ${money(paid)}<br>Due now: <b style="color:var(--gold);font-size:1.2rem">${money(due)}</b></p>`:'<p>The school office has not set the fee for this class yet.</p>'}</div>
+    ${due>0?`<form id="pf" class="card"><label>Amount to pay (₹)<input name="a" type="number" min="1" max="${due}" required></label><button>Pay now</button><p class="meta">Live online payment is not connected yet, so this records a demo receipt. Real payments need a payment provider such as Razorpay or PayU.</p></form>`:''}
+    <h2>Receipts</h2>
+    ${mine.length?mine.slice().reverse().map(r=>`<div class="card"><b>${esc(r.no)}</b><div class="meta">${esc(r.date)}</div><p>Paid ${money(r.amount)} · balance ${money(r.balance)}</p></div>`).join(''):'<div class="card meta">No receipts yet.</div>'}`;
+    if(due>0) $('#pf').onsubmit=e=>{e.preventDefault();
+      const amt=Math.min(due,Math.round(Number(new FormData(e.target).get('a'))));
+      if(!(amt>0)) return;
+      put('receipts',[...pays,{no:'NJ'+Date.now().toString(36).toUpperCase(),mobile:session.mobile,amount:amt,balance:due-amt,date:today()}]);
+      feesView();};
+  } else {
+    const rows=Object.values(fees).map(f=>`<div>${esc(f.label)}: <b>${money(f.v)}</b></div>`).join('')||'<div class="meta">No fees set yet.</div>';
+    $('#app').innerHTML=`<h2>Fee structure</h2>
+    ${session.role==='office'?`<form id="ff" class="card"><label>Class<input name="c" placeholder="Class 5" required></label><label>Total annual fee (₹)<input name="v" type="number" min="0" required></label><button>Save fee</button></form>`:''}
+    <div class="card">${rows}</div>
+    <div class="note">Parents see the amount due and can pay part or all of it. A receipt is created for each payment.</div>`;
+    if(session.role==='office') $('#ff').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+      fees[norm(f.get('c'))]={label:String(f.get('c')).trim(),v:Number(f.get('v'))};put('fees',fees);feesView();};
+  }
+}
+
+function moreView(){
+  const ads=get('ads',DEFAULT_ADS);
+  $('#app').innerHTML=`<h2>School updates</h2>
+  ${session.role==='office'?`<form id="adf" class="card"><label>New advertisement or announcement<textarea name="x" rows="2" required></textarea></label><button>Add</button></form>`:''}
+  ${ads.map(a=>`<div class="card"><p>${esc(a)}</p></div>`).join('')}
+  <h2>Quotes</h2>
+  ${QUOTES.map(q=>`<div class="card"><p>“${esc(q[0])}”</p><div class="meta">${esc(q[1])}</div></div>`).join('')}
+  <button id="inst" class="alt">Install app on this phone</button>
+  <button id="out" class="alt" style="margin-top:10px">Log out</button>
+  <p class="meta" style="margin-top:12px">If the install button does nothing, open the browser menu (⋮) and tap "Install app" or "Add to Home screen".</p>`;
+  if(session.role==='office') $('#adf').onsubmit=e=>{e.preventDefault();put('ads',[String(new FormData(e.target).get('x')),...ads]);moreView();};
+  $('#inst').onclick=()=>{if(deferred){deferred.prompt();deferred=null;}};
+  $('#out').onclick=()=>{session=null;localStorage.removeItem('session');mode='login';render();};
+}
+
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+render();
+</script>
+</body>
+</html>
