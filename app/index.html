@@ -84,6 +84,8 @@ const DEFAULT_ADS=[
  'Senior secondary streams: PCM, PCB and Arts, under the RBSE board.',
  'Faculty positions: send your application through the Careers section of our website.'
 ];
+const ck=s=>norm(s).replace(/^class\s*/,'').replace(/(st|nd|rd|th)$/,'').replace(/\s+/g,' ').trim();
+const STAFF_IDS={'19444940':'teacher', '31985386':'teacher', '38094238':'teacher', '38269705':'teacher', '48298326':'teacher', '57119919':'teacher', '59269882':'teacher', '59640961':'teacher', '75321064':'teacher', '77955916':'teacher', '82064978':'office', '89410427':'office'};
 let session=get('session',null), mode='login', tab='home', deferred=null;
 let editing={n:null,h:null,f:null,a:null};
 const isStaff=()=>session.role!=='parent';
@@ -113,13 +115,14 @@ function authView(){
   <div class="note">Demo version: accounts and data are saved on this phone only. Shared school data and real payments need the school server, which is not connected yet.</div>
   <form id="af" class="card">
     ${su?'<label>Full name<input name="name" required></label>':''}
-    <label>Role<select name="role"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="office">Office staff</option></select></label>
+    <label>Role<select name="role"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="office">Office staff</option></select></label>${su?'<label id="sid" class="hidden">Staff ID (8 digits, teachers and office staff)<input name="staffId" inputmode="numeric" maxlength="8" placeholder="12345678"></label>':''}
     <label>Mobile number<input name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" required></label>
     <label>Password (at least 6 characters)<input name="pass" type="password" minlength="6" required></label>
     ${su?'<label>Student name (parents)<input name="student"></label><label>Class (for example, Class 5)<input name="cls"></label>':''}
     <button>${su?'Create account':'Log in'}</button>
   </form>`;
   document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render();});
+  if(su){const rs=document.querySelector('[name=role]');rs.onchange=()=>$('#sid').classList.toggle('hidden',rs.value==='parent');}
   $('#af').onsubmit=async e=>{
     e.preventDefault();
     const f=Object.fromEntries(new FormData(e.target));
@@ -128,7 +131,12 @@ function authView(){
     let u;
     if(su){
       if(users.some(x=>x.mobile===f.mobile)) return alert('An account with this mobile number already exists. Please log in.');
-      u={name:f.name,role:f.role,mobile:f.mobile,hash:h,student:f.student||'',cls:f.cls||''};
+      if(f.role!=='parent'){
+        if(!/^\d{8}$/.test(f.staffId||'')) return alert('Teachers and office staff need an 8-digit staff ID from the school office.');
+        if(STAFF_IDS[f.staffId]!==f.role) return alert('This staff ID is not valid for this role. Please check it with the school office.');
+        if(users.some(x=>x.staffId===f.staffId)) return alert('This staff ID has already been used to create an account.');
+      }
+      u={name:f.name,role:f.role,mobile:f.mobile,hash:h,student:f.student||'',cls:f.cls||'',staffId:f.role!=='parent'?f.staffId:''};
       users.push(u); put('users',users);
     } else {
       u=users.find(x=>x.mobile===f.mobile&&x.hash===h&&x.role===f.role);
@@ -141,7 +149,7 @@ function authView(){
 
 function homeView(){
   const ads=get('ads',DEFAULT_ADS), notices=get('notices',[]), hw=get('hw',[]);
-  const mineHw=session.role==='parent'?hw.filter(h=>norm(h.c)===norm(session.cls)||norm(h.c)==='all classes'):hw;
+  const mineHw=session.role==='parent'?hw.filter(h=>ck(h.c)===ck(session.cls)||norm(h.c)==='all classes'):hw;
   const q=QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length];
   $('#app').innerHTML=`<h2>Hello, ${esc(String(session.name).split(' ')[0])}</h2>
   <div class="banners">${ads.map(a=>`<div class="banner"><p>${esc(a)}</p></div>`).join('')}</div>
@@ -195,7 +203,7 @@ function noticesView(){
 
 function homeworkView(){
   const all=get('hw',[]), staff=isStaff();
-  const mine=staff?all:all.filter(h=>norm(h.c)===norm(session.cls)||norm(h.c)==='all classes');
+  const mine=staff?all:all.filter(h=>ck(h.c)===ck(session.cls)||norm(h.c)==='all classes');
   const ed=staff&&editing.h!=null?all[editing.h]:null;
   $('#app').innerHTML=`<h2>Homework</h2>
   ${staff?`<form id="hf" class="card"><h3>${ed?'Edit homework':'New homework'}</h3>
@@ -222,7 +230,7 @@ function homeworkView(){
 function feesView(){
   const fees=get('fees',{}), pays=get('receipts',[]);
   if(session.role==='parent'){
-    const fe=fees[norm(session.cls)], total=fe?Number(fe.v):0;
+    const fe=fees[ck(session.cls)], total=fe?Number(fe.v):0;
     const mine=pays.filter(r=>r.mobile===session.mobile);
     const paid=mine.reduce((a,r)=>a+Number(r.amount),0), due=Math.max(0,total-paid);
     $('#app').innerHTML=`<h2>Fees</h2>
@@ -238,23 +246,26 @@ function feesView(){
       feesView();};
     return;
   }
-  const ed=editing.f!=null?fees[editing.f]:null;
+  const office=session.role==='office';
+  const ed=office&&editing.f!=null?fees[editing.f]:null;
+  const list=Object.entries(fees);
   $('#app').innerHTML=`<h2>Fee structure</h2>
-  <form id="ff" class="card"><h3>${ed?'Edit fee':'Set a class fee'}</h3>
+  ${office?`<form id="ff" class="card"><h3>${ed?'Edit fee':'Set a class fee'}</h3>
     <label>Class<input name="c" placeholder="Class 5" required ${ed?'readonly':''} value="${esc(ed?ed.label:'')}"></label>
     <label>Total annual fee (₹)<input name="v" type="number" min="0" required value="${esc(ed?ed.v:'')}"></label>
-    <button>${ed?'Save changes':'Save fee'}</button>${ed?'<button type="button" id="cf" class="alt" style="margin-top:8px">Cancel</button>':''}</form>
-  ${Object.entries(fees).length?Object.entries(fees).map(([k,f])=>`<div class="card"><b>${esc(f.label)}</b><div class="meta">Total annual fee: ${money(f.v)}</div>
-    <div class="row"><button class="alt" data-ef="${esc(k)}">Edit</button><button class="alt" data-df="${esc(k)}">Delete</button></div></div>`).join(''):'<div class="card meta">No fees set yet.</div>'}
-  <div class="note">Parents see the amount due and can pay part or all of it. A receipt is created for each payment.</div>`;
-
-  $('#ff').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-    const key=editing.f!=null?editing.f:norm(f.get('c'));
-    fees[key]={label:String(f.get('c')).trim(),v:Number(f.get('v'))};
-    editing.f=null;put('fees',fees);feesView();};
-  document.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{editing.f=b.dataset.ef;feesView();window.scrollTo(0,0);});
-  document.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{if(confirm('Delete this class fee?')){delete fees[b.dataset.df];put('fees',fees);editing.f=null;feesView();}});
-  if($('#cf')) $('#cf').onclick=()=>{editing.f=null;feesView();};
+    <button>${ed?'Save changes':'Save fee'}</button>${ed?'<button type="button" id="cf" class="alt" style="margin-top:8px">Cancel</button>':''}</form>`:''}
+  ${list.length?list.map(([k,f])=>`<div class="card"><b>${esc(f.label)}</b><div class="meta">Total annual fee: ${money(f.v)}</div>
+    ${office?`<div class="row"><button class="alt" data-ef="${esc(k)}">Edit</button><button class="alt" data-df="${esc(k)}">Delete</button></div>`:''}</div>`).join(''):'<div class="card meta">No fees set yet.</div>'}
+  <div class="note">${office?'Parents see the amount due for their own class and can pay part or all of it.':'Only office staff can change fees. Parents see the amount due for their own class.'}</div>`;
+  if(office){
+    $('#ff').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+      const key=editing.f!=null?editing.f:ck(f.get('c'));
+      fees[key]={label:String(f.get('c')).trim(),v:Number(f.get('v'))};
+      editing.f=null;put('fees',fees);feesView();};
+    document.querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{editing.f=b.dataset.ef;feesView();window.scrollTo(0,0);});
+    document.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{if(confirm('Delete this class fee?')){delete fees[b.dataset.df];put('fees',fees);editing.f=null;feesView();}});
+    if($('#cf')) $('#cf').onclick=()=>{editing.f=null;feesView();};
+  }
 }
 
 function profileView(){
