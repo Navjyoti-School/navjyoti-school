@@ -235,12 +235,14 @@ footer p{margin:0}
 <h2>Admission enquiry</h2>
 <p class="lede">Fill in the form and WhatsApp and your email app will open with your details ready. Press Send in both.</p><p>Or email us directly at <a href="mailto:navjyotimal2004@gmail.com">navjyotimal2004@gmail.com</a>.</p>
 <form id="f">
-<label>Student’s name<input id="s" required></label>
-<label>Parent’s name<input id="p" required></label>
-<label>Class wanted<select id="c" required><option value="">Choose a class</option></select></label>
-<label>Stream wanted<select id="st"><option value="">Not applicable</option><option>PCM</option><option>PCB</option><option>Arts</option></select></label>
-<label>Parent’s mobile number<input id="m" type="tel" pattern="[+0-9 ]{10,15}" title="Enter a 10-digit mobile number" required></label>
-<label class="full">Message (optional)<textarea id="t" rows="3"></textarea></label>
+<input type="hidden" name="form" value="admission">
+<label>Student’s name<input id="s" name="student" required></label>
+<label>Parent’s name<input id="p" name="parent" required></label>
+<label>Class wanted<select id="c" name="class" required><option value="">Choose a class</option></select></label>
+<label>Stream wanted<select id="st" name="stream"><option value="">Not applicable</option><option>PCM</option><option>PCB</option><option>Arts</option></select></label>
+<label>Parent’s mobile number<input id="m" name="mobile" type="tel" pattern="[+0-9 ]{10,15}" title="Enter a 10-digit mobile number" required></label>
+<label>Email address<input id="e" name="email" type="email" required></label>
+<label class="full">Message (optional)<textarea id="t" name="message" rows="3"></textarea></label>
 <button class="btn" type="submit">Prepare my enquiry</button>
 <div id="out" aria-live="polite"></div>
 </form>
@@ -249,16 +251,17 @@ footer p{margin:0}
 <h2>Faculty job enquiry</h2>
 <p class="lede">Teachers and staff can request an interview here. WhatsApp and your email app will open with the application ready, so you can attach your CV in the email.</p>
 <form id="j">
-<label>Full name<input id="jn" required></label>
-<label>Mobile number<input id="jm" type="tel" pattern="[+0-9 ]{10,15}" title="Enter a 10-digit mobile number" required></label>
-<label>Email address<input id="je" type="email" required></label>
-<label>Position applied for<select id="jp" required><option value="">Choose a position</option><option>Teacher</option><option>Head of department</option><option>Lab assistant</option><option>Office staff</option><option>Other</option></select></label>
-<label>Subject(s) you can teach<input id="js"></label>
-<label>Highest qualification<input id="jq" required></label>
-<label>Total teaching experience (years)<input id="jx" type="number" min="0" max="60" required></label>
-<label>Present or last school<input id="jl"></label>
-<label>Preferred interview date<input id="jd" type="date" required></label>
-<label class="full">Brief message (optional)<textarea id="jt" rows="3"></textarea></label>
+<input type="hidden" name="form" value="job">
+<label>Full name<input id="jn" name="name" required></label>
+<label>Mobile number<input id="jm" name="mobile" type="tel" pattern="[+0-9 ]{10,15}" title="Enter a 10-digit mobile number" required></label>
+<label>Email address<input id="je" name="email" type="email" required></label>
+<label>Position applied for<select id="jp" name="position" required><option value="">Choose a position</option><option>Teacher</option><option>Head of department</option><option>Lab assistant</option><option>Office staff</option><option>Other</option></select></label>
+<label>Subject(s) you can teach<input id="js" name="subjects"></label>
+<label>Highest qualification<input id="jq" name="qualification" required></label>
+<label>Total teaching experience (years)<input id="jx" name="experience" type="number" min="0" max="60" required></label>
+<label>Present or last school<input id="jl" name="present_school"></label>
+<label>Preferred interview date<input id="jd" name="interview_date" type="date" required></label>
+<label class="full">Brief message (optional)<textarea id="jt" name="message" rows="3"></textarea></label>
 <button class="btn" type="submit">Request interview</button>
 <div id="jout" aria-live="polite"></div>
 </form>
@@ -286,29 +289,25 @@ footer p{margin:0}
 </div></footer>
 <script>
 const $=id=>document.getElementById(id);
+const ENQUIRY_URL='https://script.google.com/macros/s/AKfycbwQIn1Hd_oY69z5yd1Tu5qA8N4pJH_Uil2CiDnroJ_xHWIHgydWHZI1F7wEwBMMmP_Mww/exec';
 ['Nursery','LKG','UKG'].concat(Array.from({length:12},(_,i)=>'Class '+(i+1))).forEach(o=>$('c').add(new Option(o)));
 const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];
 let n=0;
-const show=k=>{n=(k+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)))};
+const show=k=>{n=(k+slides.length)%slides.length;slides.forEach((x,i)=>x.classList.toggle('on',i===n));dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===n)))};
 $('prev').onclick=()=>show(n-1);
 $('next').onclick=()=>show(n+1);
 dots.forEach((d,i)=>d.onclick=()=>show(i));
-$('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=id=>$(id).value.trim()||'-';
-  const msg='Admission enquiry\nStudent: '+v('s')+'\nParent: '+v('p')+'\nClass: '+v('c')+'\nStream: '+v('st')+'\nMobile: '+v('m')+'\nMessage: '+v('t');
-  const wa=Object.assign(document.createElement('a'),{className:'btn',target:'_blank',rel:'noopener',textContent:'Send on WhatsApp',href:'https://wa.me/919928992557?text='+encodeURIComponent(msg)});
-  const em=Object.assign(document.createElement('a'),{className:'btn o',textContent:'Send by email',href:'mailto:navjyotimal2004@gmail.com?subject='+encodeURIComponent('Admission enquiry')+'&body='+encodeURIComponent(msg)});
-  $('out').replaceChildren(wa,em);go('Admission enquiry',msg);
-});
-const go=(subject,msg)=>{window.open('https://wa.me/919928992557?text='+encodeURIComponent(msg),'_blank');const a=document.createElement('a');a.href='mailto:navjyotimal2004@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg);document.body.append(a);a.click();a.remove();};
-$('j').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=id=>$(id).value.trim()||'-';
-  const msg='Faculty job enquiry\nName: '+v('jn')+'\nMobile: '+v('jm')+'\nEmail: '+v('je')+'\nPosition: '+v('jp')+'\nSubjects: '+v('js')+'\nQualification: '+v('jq')+'\nExperience (years): '+v('jx')+'\nPresent or last school: '+v('jl')+'\nPreferred interview date: '+v('jd')+'\nMessage: '+v('jt');
-  go('Faculty job enquiry',msg);
-  $('jout').textContent='WhatsApp and your email app are opening with the application ready. Press Send in both, and attach your CV in the email.';
-});
+function sendEnquiry(form,out){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    out.textContent='Sending your enquiry...';
+    fetch(ENQUIRY_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
+      .then(()=>{out.textContent='Thank you. Your enquiry has been sent to the school. A confirmation will be sent to your email.';form.reset();})
+      .catch(()=>{out.textContent='Sorry, the enquiry could not be sent. Please call the school office on +91 99289 92557.';});
+  });
+}
+sendEnquiry($('f'),$('out'));
+sendEnquiry($('j'),$('jout'));
 </script>
 </body>
 </html>
